@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 import time
 import urllib.parse
@@ -69,6 +70,7 @@ def main():
             if title.startswith('Transcript:') and title not in titles:
                 titles.append(title)
     pages = fetch_pages(titles)
+    os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)
     with open(output, 'w', encoding='utf-8') as file:
         json.dump(pages, file, ensure_ascii=False, indent=1, sort_keys=True)
     print(f'{len(pages)} transcripts written to {output}', file=sys.stderr)

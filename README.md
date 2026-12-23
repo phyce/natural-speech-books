@@ -20,6 +20,8 @@ The wiki does not record where the game's pages break, so a page is a group of p
 
 ## Updating
 
+A GitHub Action rebuilds `books.json` from the wiki every Monday and commits it when anything changed. It can also be run by hand from the Actions tab. To build it locally:
+
 ```
 python tools/fetch_transcripts.py raw/transcripts.json
 python tools/build_catalog.py raw/transcripts.json books.json
